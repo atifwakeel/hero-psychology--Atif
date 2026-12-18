@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Psychology — What your 3 favourite superheroes say about you</title>
+<meta name="description" content="Pick your three favourite superheroes. Get a deep, surprisingly honest personality reading — strengths, blind spots, your inner contradiction, your nemesis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230e0e0e'/%3E%3Cpath d='M27 6L13 28h9l-3 16 16-24h-10l2-14z' fill='%23fff705'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ======================= STAGE 1 : PICKER ======================= -->
+<div id="picker-view">
+  <header class="hero">
+    <p class="kicker">An unscientific, uncomfortably accurate experiment</p>
+    <h1 class="hero-title" id="hero-title" aria-label="Pick your three.">PICK YOUR THREE.</h1>
+    <p class="hero-sub">Choose the three superheroes you've always loved most. We'll read the combination — who you aspire to be, who you actually are, and the argument happening between them.</p>
+    <div class="hero-meta">
+      <span class="meta-pill">70 heroes</span>
+      <span class="meta-pill">Marvel · DC · Indie</span>
+      <span class="meta-pill">2 minutes</span>
+    </div>
+  </header>
+
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon-track"></div></div>
+
+  <main class="roster-wrap">
+    <div class="roster-head">
+      <h2 class="roster-title">The roster</h2>
+      <p class="roster-hint">Tap to select. Order doesn't matter — chemistry does.</p>
+    </div>
+    <div class="roster-tools">
+      <div id="filter-chips" class="filter-chips" role="group" aria-label="Filter by universe"></div>
+      <input id="roster-search" class="roster-search" type="search" placeholder="Search a hero…" aria-label="Search heroes">
+    </div>
+    <div id="roster" class="roster" role="group" aria-label="Choose three heroes"></div>
+  </main>
+
+  <footer class="foot">
+    <p>Built for fun. Not a psychological assessment — just an unusually attentive one.</p>
+  </footer>
+</div>
+
+<!-- sticky selection tray -->
+<div id="tray" class="tray" aria-live="polite">
+  <div class="tray-inner">
+    <div class="tray-slots" id="tray-slots"></div>
+    <button id="reveal-btn" class="reveal-btn" disabled>
+      <span class="reveal-label">Select 3 heroes</span>
+    </button>
+  </div>
+</div>
+
+<!-- ======================= ANALYSING OVERLAY ======================= -->
+<div id="analyzer" class="analyzer" hidden>
+  <div class="an-stage">
+    <div class="an-core"></div>
+    <div class="an-ring"></div>
+    <div class="an-ring"></div>
+    <div class="an-ring"></div>
+  </div>
+  <p class="an-kicker">Cross-referencing</p>
+  <p id="analyzer-text" class="analyzer-text">moral compasses…</p>
+  <p id="an-count" class="an-count">Sequencing 0 / 3</p>
+  <div id="an-flash" class="an-flash"></div>
+</div>
+
+<!-- ======================= STAGE 2 : READING ======================= -->
+<div id="reading-view" class="reading" hidden>
+  <div class="reading-ambient" id="reading-ambient" aria-hidden="true"></div>
+  <header class="reading-hero">
+    <p class="kicker">Your reading</p>
+    <div id="reading-picks" class="reading-picks"></div>
+    <p class="reading-note">Obviously, favourite characters aren't a psychological assessment. But the themes you connect with can reveal something about what you admire — and perhaps how you see yourself.</p>
+  </header>
+
+  <!-- archetype -->
+  <section class="block archetype-block">
+    <div class="verdict-glyphs" id="verdict-glyphs" aria-hidden="true"></div>
+    <p class="kicker yellow">The verdict</p>
+    <h2 class="archetype-name" id="archetype-name"></h2>
+    <p class="archetype-tagline" id="archetype-tagline"></p>
+    <div class="prose" id="archetype-deep"></div>
+    <div class="signature">
+      <div class="sig-panel">
+        <div class="synergy">
+          <p class="synergy-num" id="synergy-num">0<span>%</span></p>
+          <p class="synergy-label">Trio synergy</p>
+          <p class="synergy-tag" id="synergy-tag"></p>
+        </div>
+        <div>
+          <h3 class="sig-title">Your trait signature</h3>
+          <div id="sig-bars" class="sig-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the three -->
+  <section class="block">
+    <p class="kicker yellow">The psychology behind your three</p>
+    <div id="hero-breakdowns"></div>
+  </section>
+
+  <!-- shared themes -->
+  <section class="block">
+    <p class="kicker yellow">What the combination reveals</p>
+    <h2 class="block-title">The deeper themes</h2>
+    <div id="themes-out"></div>
+  </section>
+
+  <!-- contradiction -->
+  <section class="block" id="tension-block" hidden>
+    <p class="kicker yellow">The biggest contradiction</p>
+    <h2 class="block-title" id="tension-title"></h2>
+    <div class="vs-wrap" id="vs-wrap"></div>
+    <div class="prose" id="tension-deep"></div>
+  </section>
+
+  <!-- intersection -->
+  <section class="block intersection-block">
+    <p class="kicker yellow">The intersection</p>
+    <p class="intersection-text" id="intersection-text"></p>
+  </section>
+
+  <!-- strengths & blind spots -->
+  <section class="block two-col">
+    <div class="col">
+      <h3 class="col-title strengths-title">Perceived strengths</h3>
+      <ul class="trait-list" id="strengths-out"></ul>
+    </div>
+    <div class="col">
+      <h3 class="col-title blind-title">Probable blind spots</h3>
+      <ul class="trait-list" id="blind-out"></ul>
+    </div>
+  </section>
+
+  <!-- fun extras -->
+  <section class="block extras-block">
+    <p class="kicker yellow">Field notes</p>
+    <div class="extras-grid">
+      <div class="extra">
+        <p class="extra-label">Your nemesis</p>
+        <p class="extra-big" id="villain-name"></p>
+        <p class="extra-line" id="villain-line"></p>
+        <p class="extra-deep" id="villain-deep"></p>
+      </div>
+      <div class="extra">
+        <p class="extra-label">Your ideal teammate</p>
+        <p class="extra-big" id="teammate-name"></p>
+        <p class="extra-line" id="teammate-why"></p>
+      </div>
+      <div class="extra">
+        <p class="extra-label">Your hero name</p>
+        <p class="extra-big" id="heroname-out"></p>
+        <p class="extra-line" id="origin-out"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- share -->
+  <section class="block share-block">
+    <p class="kicker yellow">Spread the delusion</p>
+    <div class="share-actions">
+      <button id="download-pdf" class="btn-primary">Download full reading (PDF)</button>
+      <button id="download-card" class="btn-ghost">Download result card</button>
+      <button id="copy-summary" class="btn-ghost">Copy reading summary</button>
+      <button id="restart" class="btn-ghost">Read someone else</button>
+    </div>
+    <p class="share-hint" id="share-hint"></p>
+  </section>
+
+  <footer class="foot">
+    <p>Favourite characters aren't a psychological assessment — but you already knew that, and you read the whole thing anyway.</p>
+  </footer>
+</div>
+
+<canvas id="share-canvas" width="1200" height="630" hidden></canvas>
+
+<script src="./src/heroes.js"></script>
+<script src="./src/heroes2.js"></script>
+<script src="./src/heroes3.js"></script>
+<script src="./src/content.js"></script>
+<script src="./lib/jspdf.umd.min.js"></script>
+<script src="./src/app.js"></script>
+</body>
+</html>
